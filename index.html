@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planilla a Sistema | Programas a medida para PyMEs</title>
+  <meta name="description" content="Creamos programas simples a medida para PyMEs: automatización de planillas, presupuestos, licitaciones, ventas, obras, reportes y exportación a Excel/PDF." />
+  <style>
+    :root{
+      --bg:#f4f1ea;
+      --paper:#fffaf1;
+      --ink:#161616;
+      --muted:#6d685f;
+      --line:#292929;
+      --soft:#efe7d8;
+      --soft2:#e6d8c3;
+      --accent:#c9482c;
+      --accent2:#0f766e;
+      --dark:#111111;
+      --blue:#1d4f91;
+      --green:#0f7a54;
+      --yellow:#f5d66a;
+      --shadow:0 18px 40px rgba(20,20,20,.12);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 15% 5%, rgba(201,72,44,.16), transparent 28%),
+        radial-gradient(circle at 85% 7%, rgba(15,118,110,.14), transparent 30%),
+        linear-gradient(180deg,#f8f4ec 0%,#efe7d8 100%);
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1180px,calc(100% - 36px));margin:auto}
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,250,241,.88);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(22,22,22,.16);
+    }
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.03em}
+    .logo{
+      width:44px;height:44px;border:2px solid var(--line);border-radius:14px;background:var(--dark);color:#fff;
+      display:grid;place-items:center;box-shadow:5px 5px 0 var(--yellow);font-size:19px;
+    }
+    .brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;margin-top:1px}
+    .navlinks{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:800;color:#37322d;text-transform:uppercase;letter-spacing:.03em}
+    .navlinks a:hover{color:var(--accent)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      border:2px solid var(--line);border-radius:999px;padding:12px 18px;font-weight:900;background:#fff;box-shadow:4px 4px 0 rgba(0,0,0,.16);
+      transition:.18s ease;cursor:pointer;text-align:center;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:6px 6px 0 rgba(0,0,0,.18)}
+    .btn.primary{background:var(--dark);color:#fff}.btn.accent{background:var(--accent);color:#fff}.btn.green{background:var(--accent2);color:#fff}
+    .hero{padding:78px 0 44px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:7px 11px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;box-shadow:3px 3px 0 rgba(0,0,0,.1)}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block}
+    h1{font-size:clamp(42px,7vw,86px);line-height:.92;letter-spacing:-.075em;margin:20px 0 18px;max-width:900px}
+    h1 span{color:var(--accent)}
+    .lead{font-size:clamp(18px,2.2vw,24px);color:#312d29;max-width:720px;margin:0 0 26px;font-weight:650}
+    .lead b{color:#000}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+    .trust-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .trust{border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.65);border-radius:999px;padding:8px 11px;font-size:13px;color:#37322d;font-weight:750}
+    .mockup{
+      border:2px solid var(--line);border-radius:30px;background:var(--paper);padding:14px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .mockup:before{content:"";position:absolute;inset:auto -80px -80px auto;width:220px;height:220px;border-radius:50%;background:rgba(201,72,44,.12)}
+    .window{border:2px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;position:relative;z-index:2}
+    .window-top{height:42px;background:var(--dark);display:flex;align-items:center;gap:7px;padding:0 14px;color:#fff;font-weight:900;font-size:13px}
+    .light{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.85}.light:nth-child(2){opacity:.55}.light:nth-child(3){opacity:.35}
+    .screen{padding:16px;display:grid;gap:12px}
+    .formrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .fieldbox{background:#eaf2f2;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;font-weight:900;color:#17423d;min-height:58px}
+    .fieldbox small{display:block;color:#61716f;font-weight:800;text-transform:uppercase;font-size:9px;letter-spacing:.06em;margin-bottom:4px}
+    .resultbox{background:#111;color:#fff;border-radius:16px;padding:16px;border:2px solid #111}
+    .resultbox strong{font-size:26px;letter-spacing:-.03em}.resultbox small{display:block;color:#c9c9c9;font-weight:800;margin-top:5px}
+    .excel-preview{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+    .excel-preview div{display:grid;grid-template-columns:1.2fr .6fr .6fr}.excel-preview span{border-right:1px solid #bbb;border-bottom:1px solid #bbb;padding:6px 8px;font-size:11px;font-weight:800}.excel-preview .head span{background:#d8e9d2}.excel-preview div:last-child span{border-bottom:0}.excel-preview span:last-child{border-right:0}
+    section{padding:64px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:24px}
+    .section-head h2{font-size:clamp(32px,4.5vw,58px);line-height:.95;letter-spacing:-.055em;margin:0;max-width:800px}
+    .section-head p{max-width:420px;color:var(--muted);font-size:16px;font-weight:650;margin:0}
+    .strip{background:#111;color:#fff;padding:18px 0;border-top:2px solid #000;border-bottom:2px solid #000;overflow:hidden}
+    .strip-track{display:flex;gap:34px;white-space:nowrap;font-size:18px;font-weight:950;text-transform:uppercase;letter-spacing:-.02em;animation:marquee 24s linear infinite}.strip-track span{color:#f2dfad}.strip-track b{color:#fff}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .principle,.card,.case,.sector,.price,.faq-item{
+      background:rgba(255,250,241,.92);border:2px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:6px 6px 0 rgba(0,0,0,.10)
+    }
+    .principle h3,.card h3,.case h3,.sector h3,.price h3{margin:0 0 8px;font-size:22px;letter-spacing:-.035em}.principle p,.card p,.case p,.sector p,.price p{margin:0;color:#4e4942;font-weight:600}
+    .icon{width:48px;height:48px;border:2px solid var(--line);border-radius:16px;background:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;margin-bottom:14px;box-shadow:4px 4px 0 rgba(0,0,0,.12)}
+    .cases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.case{padding:0;overflow:hidden}.case-top{background:#111;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center}.case-top b{font-size:14px;text-transform:uppercase;letter-spacing:.06em}.tag{display:inline-flex;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 9px;font-size:11px;font-weight:900;color:#fff}.case-body{padding:22px}.case h3{font-size:28px}.features{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.features li{display:flex;gap:8px;align-items:flex-start;font-weight:700;color:#37322d}.features li:before{content:"✓";display:grid;place-items:center;flex:0 0 20px;width:20px;height:20px;background:#d9ead3;border:1px solid var(--line);border-radius:50%;font-size:12px;color:#0c6b41;font-weight:950}
+    .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:step}.step{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px;min-height:180px}.step:before{counter-increment:step;content:"0" counter(step);display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--yellow);border:2px solid var(--line);font-weight:950;margin-bottom:14px}.step h3{margin:0 0 6px;font-size:18px}.step p{margin:0;color:var(--muted);font-weight:650;font-size:14px}
+    .sectors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.sector{min-height:285px;display:flex;flex-direction:column}.sector .pill{align-self:flex-start;margin-bottom:12px}.sector ul{padding-left:18px;margin:12px 0 0;color:#413c36;font-weight:650}.sector li{margin-bottom:7px}.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:.05em}.pill.red{background:#ffe0d8}.pill.green{background:#d8efe9}.pill.blue{background:#dce8ff}.pill.yellow{background:#fff2bd}
+    .modules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{padding:18px}.card h3{font-size:19px}.card p{font-size:14px}.mini-title{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:950;color:var(--accent);margin-bottom:8px}
+    .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}.panel-dark{background:#111;color:#fff;border-radius:var(--radius);padding:30px;border:2px solid #000;box-shadow:var(--shadow)}.panel-dark h2{font-size:44px;line-height:.98;letter-spacing:-.055em;margin:0 0 12px}.panel-dark p{color:#dedede;font-weight:650}.checklist{display:grid;gap:10px;margin-top:18px}.check{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px}.check b{color:#fff}.check span{color:#d8d8d8;font-size:14px}.check:before{content:"!";display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:9px;background:var(--accent);font-weight:950}
+    .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.price{position:relative;overflow:hidden}.price.featured{background:#111;color:#fff}.price.featured p,.price.featured li{color:#ddd}.price .label-top{position:absolute;right:16px;top:16px;background:var(--yellow);border:2px solid var(--line);border-radius:999px;padding:6px 9px;font-size:11px;font-weight:950;color:#111}.price h3{font-size:26px;margin-top:20px}.price ul{margin:16px 0 0;padding-left:18px;color:#413c36;font-weight:650}.price li{margin:8px 0}.note{background:rgba(255,255,255,.8);border:1px dashed var(--line);border-radius:16px;padding:14px;color:var(--muted);font-weight:700;font-size:14px;margin-top:16px}
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}.faq-item h3{margin:0 0 8px;font-size:19px}.faq-item p{margin:0;color:#504a43;font-weight:650}
+    .contact{background:#111;color:#fff;padding:70px 0 40px;margin-top:50px}.contact-grid{display:grid;grid-template-columns:1fr .9fr;gap:26px;align-items:start}.contact h2{font-size:clamp(34px,5vw,62px);line-height:.94;letter-spacing:-.06em;margin:0 0 16px}.contact p{color:#ddd;font-size:18px;font-weight:650}.contact-box{background:#fff;color:#111;border:2px solid #000;border-radius:24px;padding:22px;box-shadow:8px 8px 0 rgba(245,214,106,.55)}.contact-box label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:950;margin:0 0 6px;color:#4b4740}.contact-box input,.contact-box textarea,.contact-box select{width:100%;border:2px solid #111;border-radius:14px;padding:12px;font:inherit;font-weight:700;background:#fffaf1;margin-bottom:12px}.contact-box textarea{min-height:112px;resize:vertical}.contact-box .btn{width:100%}.footer{border-top:1px solid rgba(255,255,255,.18);margin-top:42px;padding-top:22px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#bfbfbf;font-weight:650;font-size:13px}
+    .smallprint{font-size:12px;color:#bebebe;margin-top:12px}.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.demo-box{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;background:rgba(255,255,255,.06)}.demo-box b{display:block;color:#fff;margin-bottom:5px}.demo-box span{color:#d6d6d6;font-size:13px;font-weight:650}.floating-cta{position:fixed;right:18px;bottom:18px;z-index:60}.mobile-only{display:none}
+    @media(max-width:980px){.hero-grid,.split,.contact-grid{grid-template-columns:1fr}.navlinks{display:none}.principles,.cases-grid,.sectors-grid,.modules,.prices,.faq,.demo-grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.mockup{max-width:620px}.floating-cta{display:none}.mobile-only{display:inline-flex}}
+    @media(max-width:620px){.container{width:min(100% - 24px,1180px)}.hero{padding-top:46px}h1{font-size:48px}.lead{font-size:18px}.principles,.cases-grid,.sectors-grid,.modules,.prices,.faq,.demo-grid,.flow{grid-template-columns:1fr}.formrow{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.nav{height:64px}.brand small{display:none}.btn{width:100%}.hero-actions .btn{width:100%}.footer{display:block}.logo{width:39px;height:39px}.strip-track{font-size:15px}.case h3{font-size:23px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <span class="logo">P→S</span>
+        <span>Planilla a Sistema<small>Programas a medida para PyMEs</small></span>
+      </a>
+      <nav class="navlinks" aria-label="Navegación principal">
+        <a href="#idea">Idea</a>
+        <a href="#casos">Casos</a>
+        <a href="#empresas">Empresas</a>
+        <a href="#programas">Programas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn primary" href="#contacto">Pedir diagnóstico</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Automatización sin cambiar tu forma de trabajar</span>
+          <h1>Convertimos tus <span>planillas</span> en programas simples.</h1>
+          <p class="lead">Creamos herramientas a medida para empresas que necesitan calcular, ordenar datos, vender, presupuestar o presentar información. Si hoy el resultado final es un Excel, puede seguir siendo Excel: <b>solo que ahora se genera automáticamente</b>.</p>
+          <div class="hero-actions">
+            <a class="btn accent" href="#casos">Ver ejemplos</a>
+            <a class="btn" href="#empresas">Ver soluciones por rubro</a>
+            <a class="btn green mobile-only" href="#contacto">Consultar</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust">✓ Excel/PDF con tu formato</span>
+            <span class="trust">✓ Interfaces simples</span>
+            <span class="trust">✓ Cálculos automáticos</span>
+            <span class="trust">✓ Menos errores manuales</span>
+          </div>
+        </div>
+        <div class="mockup" aria-label="Vista ilustrativa de programa a medida">
+          <div class="window">
+            <div class="window-top"><span class="light"></span><span class="light"></span><span class="light"></span> Generador automático</div>
+            <div class="screen">
+              <div class="formrow">
+                <div class="fieldbox"><small>Cliente</small> Constructora / Distribuidora</div>
+                <div class="fieldbox"><small>Proceso</small> Presupuesto + Excel</div>
+              </div>
+              <div class="formrow">
+                <div class="fieldbox"><small>Datos de entrada</small> Superficies, cantidades, precios</div>
+                <div class="fieldbox"><small>Salida</small> Excel final + PDF</div>
+              </div>
+              <div class="resultbox"><strong>3 horas → 4 minutos</strong><small>Ejemplo de ahorro cuando se automatiza una planilla repetitiva.</small></div>
+              <div class="excel-preview" aria-label="Vista de tabla Excel generada">
+                <div class="head"><span>Ítem</span><span>Cantidad</span><span>Total</span></div>
+                <div><span>Materiales</span><span>124</span><span>$ ...</span></div>
+                <div><span>Mano de obra</span><span>38 h</span><span>$ ...</span></div>
+                <div><span>Resultado final</span><span>OK</span><span>Exportar</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <b>No cambiamos tu sistema:</b> <span>lo hacemos más rápido.</span>
+        <b>Del Excel manual</b> <span>al Excel automático.</span>
+        <b>Programas chicos</b> <span>para procesos grandes.</span>
+        <b>No cambiamos tu sistema:</b> <span>lo hacemos más rápido.</span>
+        <b>Del Excel manual</b> <span>al Excel automático.</span>
+        <b>Programas chicos</b> <span>para procesos grandes.</span>
+      </div>
+    </div>
+
+    <section id="idea">
+      <div class="container">
+        <div class="section-head">
+          <h2>La empresa no tiene que adaptarse al programa.</h2>
+          <p>El programa se adapta a la empresa: sus planillas, sus formatos, sus cálculos y su manera de presentar la información.</p>
+        </div>
+        <div class="principles">
+          <article class="principle">
+            <div class="icon">1</div>
+            <h3>Respetamos el proceso actual</h3>
+            <p>Partimos de lo que ya usan: Excel, PDF, listas de precios, formularios, presupuestos, pedidos o planillas de licitación.</p>
+          </article>
+          <article class="principle">
+            <div class="icon">2</div>
+            <h3>Automatizamos lo repetitivo</h3>
+            <p>El usuario carga datos una sola vez. El sistema calcula, ordena, valida y arma la salida final sin copiar y pegar.</p>
+          </article>
+          <article class="principle">
+            <div class="icon">3</div>
+            <h3>Entregamos el mismo resultado, mejor</h3>
+            <p>Si la empresa necesita un Excel, sale un Excel. Si necesita PDF, sale PDF. Si necesita ambos, se generan desde la misma carga.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="casos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Casos demostrativos para mostrar en la web.</h2>
+          <p>Estos ejemplos sirven para explicar el tipo de soluciones que se pueden construir para clientes reales.</p>
+        </div>
+        <div class="cases-grid">
+          <article class="case">
+            <div class="case-top"><b>Demo real 01</b><span class="tag">Ventas técnicas</span></div>
+            <div class="case-body">
+              <h3>Selector técnico para vendedores</h3>
+              <p>Herramienta para que un vendedor cargue condiciones de uso, producto, material, caudal o necesidad del cliente y obtenga una recomendación técnica ordenada.</p>
+              <ul class="features">
+                <li>Reduce consultas internas repetidas.</li>
+                <li>Ordena la información comercial y técnica.</li>
+                <li>Puede generar ficha, presupuesto o pedido.</li>
+                <li>Puede tener panel administrador para modificar datos.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="case">
+            <div class="case-top"><b>Demo real 02</b><span class="tag">Construcción</span></div>
+            <div class="case-body">
+              <h3>Calculadora de costo y tiempo de obra</h3>
+              <p>Sistema para cargar datos de un edificio y generar cómputo, presupuesto, análisis de precios, plan de trabajo, certificados y curvas.</p>
+              <ul class="features">
+                <li>Convierte datos de proyecto en documentación técnica.</li>
+                <li>Exporta planillas Excel y reportes PDF.</li>
+                <li>Calcula costos, tiempos, porcentajes y cronogramas.</li>
+                <li>Sirve para constructoras, estudios y presupuestistas.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="case">
+            <div class="case-top"><b>Demo ficticia 03</b><span class="tag">Licitaciones</span></div>
+            <div class="case-body">
+              <h3>Generador de planillas licitatorias</h3>
+              <p>Programa para cargar datos de una obra, servicio o provisión y exportar automáticamente las planillas exigidas por el pliego.</p>
+              <ul class="features">
+                <li>Respeta el formato de Excel pedido por el organismo.</li>
+                <li>Evita errores de fórmula, totales y nombres de ítems.</li>
+                <li>Puede guardar modelos por licitación.</li>
+                <li>Ideal para empresas que se presentan seguido.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="case">
+            <div class="case-top"><b>Demo ficticia 04</b><span class="tag">Administración</span></div>
+            <div class="case-body">
+              <h3>Generador de reportes mensuales</h3>
+              <p>Panel interno para cargar movimientos, gastos, ventas o reclamos y generar informes mensuales con tablas, gráficos y exportación.</p>
+              <ul class="features">
+                <li>Unifica datos dispersos en una sola pantalla.</li>
+                <li>Genera reportes comparables mes a mes.</li>
+                <li>Exporta Excel para archivo interno.</li>
+                <li>Puede sumar usuarios, permisos y filtros.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Cómo transformamos una planilla en un sistema.</h2>
+          <p>Un método simple para convertir procesos manuales en herramientas internas utilizables.</p>
+        </div>
+        <div class="flow">
+          <div class="step"><h3>Relevamiento</h3><p>Vemos la planilla, el PDF, el formulario o el proceso que la empresa usa hoy.</p></div>
+          <div class="step"><h3>Mapa de datos</h3><p>Separamos datos de entrada, cálculos, validaciones, tablas y resultados finales.</p></div>
+          <div class="step"><h3>Prototipo</h3><p>Armamos una primera versión navegable para probar el flujo real de trabajo.</p></div>
+          <div class="step"><h3>Ajustes</h3><p>Corregimos formatos, fórmulas, nombres, exportaciones y reglas particulares.</p></div>
+          <div class="step"><h3>Entrega</h3><p>Queda una herramienta lista para usar, con exportación a Excel, PDF o ambos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="empresas">
+      <div class="container">
+        <div class="section-head">
+          <h2>Soluciones por tipo de empresa.</h2>
+          <p>Cada rubro tiene planillas y tareas repetitivas diferentes. La idea es crear programas chicos, específicos y útiles.</p>
+        </div>
+        <div class="sectors-grid">
+          <article class="sector">
+            <span class="pill blue">Constructoras</span>
+            <h3>Presupuestos, obra y certificaciones</h3>
+            <p>Herramientas para calcular costos, tiempos, materiales y documentación de obra.</p>
+            <ul>
+              <li>Cómputo y presupuesto automático.</li>
+              <li>APU, plan de trabajo y Gantt.</li>
+              <li>Certificados de avance.</li>
+              <li>Curvas de inversión y horas hombre.</li>
+            </ul>
+          </article>
+          <article class="sector">
+            <span class="pill red">Empresas comerciales</span>
+            <h3>Cotizadores y pedidos para vendedores</h3>
+            <p>Sistemas para que el equipo comercial cotice de forma rápida y uniforme.</p>
+            <ul>
+              <li>Selector de producto recomendado.</li>
+              <li>Presupuesto comercial con formato propio.</li>
+              <li>Lista de precios editable.</li>
+              <li>Registro de clientes y consultas.</li>
+            </ul>
+          </article>
+          <article class="sector">
+            <span class="pill yellow">Licitaciones</span>
+            <h3>Planillas exigidas por pliegos</h3>
+            <p>Programas que cargan datos una vez y exportan los archivos pedidos.</p>
+            <ul>
+              <li>Generador de planilla oficial.</li>
+              <li>Control de errores y campos faltantes.</li>
+              <li>Comparador de ofertas.</li>
+              <li>Historial de licitaciones presentadas.</li>
+            </ul>
+          </article>
+          <article class="sector">
+            <span class="pill green">Estudios profesionales</span>
+            <h3>Informes, cálculos y documentación</h3>
+            <p>Para estudios de arquitectura, ingeniería, contables, legales o técnicos.</p>
+            <ul>
+              <li>Generador de informes técnicos.</li>
+              <li>Plantillas de documentación.</li>
+              <li>Control de expedientes o clientes.</li>
+              <li>Exportación a Word, PDF o Excel.</li>
+            </ul>
+          </article>
+          <article class="sector">
+            <span class="pill blue">Fábricas y talleres</span>
+            <h3>Producción, stock y órdenes</h3>
+            <p>Herramientas simples para controlar pedidos, materiales y tareas internas.</p>
+            <ul>
+              <li>Orden de trabajo automática.</li>
+              <li>Control básico de stock.</li>
+              <li>Seguimiento de producción.</li>
+              <li>Costeo de piezas o trabajos.</li>
+            </ul>
+          </article>
+          <article class="sector">
+            <span class="pill red">Inmobiliarias</span>
+            <h3>Fichas, tasaciones y reportes</h3>
+            <p>Sistemas para generar documentación comercial con datos de propiedades.</p>
+            <ul>
+              <li>Ficha de propiedad automática.</li>
+              <li>Comparador de tasaciones.</li>
+              <li>Reporte para propietarios.</li>
+              <li>Base de contactos y consultas.</li>
+            </ul>
+          </article>
+          <article class="sector">
+            <span class="pill yellow">Administraciones</span>
+            <h3>Gastos, reclamos y reportes mensuales</h3>
+            <p>Para empresas que manejan movimientos repetitivos y necesitan informes claros.</p>
+            <ul>
+              <li>Carga de gastos e ingresos.</li>
+              <li>Reporte mensual por cliente o edificio.</li>
+              <li>Seguimiento de reclamos.</li>
+              <li>Exportación contable.</li>
+            </ul>
+          </article>
+          <article class="sector">
+            <span class="pill green">Distribuidoras</span>
+            <h3>Precios, clientes y logística simple</h3>
+            <p>Para negocios que trabajan con catálogos, zonas, listas y pedidos diarios.</p>
+            <ul>
+              <li>Cotizador por cliente y zona.</li>
+              <li>Actualizador de listas de precios.</li>
+              <li>Armado de pedidos.</li>
+              <li>Resumen diario para depósito.</li>
+            </ul>
+          </article>
+          <article class="sector">
+            <span class="pill blue">Servicios técnicos</span>
+            <h3>Turnos, diagnósticos y presupuestos</h3>
+            <p>Para empresas que hacen instalaciones, mantenimiento o visitas técnicas.</p>
+            <ul>
+              <li>Orden de visita.</li>
+              <li>Checklist técnico.</li>
+              <li>Presupuesto por reparación.</li>
+              <li>Informe final para cliente.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="programas">
+      <div class="container">
+        <div class="section-head">
+          <h2>Programas personalizados que podemos desarrollar.</h2>
+          <p>Catálogo comercial de soluciones posibles. Cada una se adapta al formato real de la empresa.</p>
+        </div>
+        <div class="modules">
+          <article class="card"><div class="mini-title">Ventas</div><h3>Cotizador inteligente</h3><p>Carga cliente, producto, cantidades y condiciones. Devuelve precio final, ficha y presupuesto.</p></article>
+          <article class="card"><div class="mini-title">Excel</div><h3>Generador de planillas</h3><p>Completa automáticamente archivos con el mismo formato que la empresa ya usa.</p></article>
+          <article class="card"><div class="mini-title">Control</div><h3>Panel de indicadores</h3><p>Resume ventas, costos, avance, stock o producción con filtros y exportación.</p></article>
+          <article class="card"><div class="mini-title">Obra</div><h3>Calculadora técnica</h3><p>Transforma superficies, cantidades y parámetros en costos, tiempos y reportes.</p></article>
+          <article class="card"><div class="mini-title">Administración</div><h3>Gestor de reportes</h3><p>Genera informes mensuales, resúmenes por cliente, tablas y gráficos.</p></article>
+          <article class="card"><div class="mini-title">Licitación</div><h3>Armador de oferta</h3><p>Ordena ítems, precios, anexos y exporta la documentación requerida.</p></article>
+          <article class="card"><div class="mini-title">Stock</div><h3>Control interno simple</h3><p>Entradas, salidas, mínimos, alertas y reportes para depósito o taller.</p></article>
+          <article class="card"><div class="mini-title">Clientes</div><h3>Base comercial liviana</h3><p>Historial de consultas, presupuestos, estados y próximos contactos.</p></article>
+          <article class="card"><div class="mini-title">Técnico</div><h3>Selector de productos</h3><p>Recomienda productos según condiciones de uso, compatibilidad y parámetros técnicos.</p></article>
+          <article class="card"><div class="mini-title">Recursos</div><h3>Planificador de tareas</h3><p>Organiza tareas, responsables, fechas y avances sin usar un sistema complejo.</p></article>
+          <article class="card"><div class="mini-title">Documentos</div><h3>Generador PDF</h3><p>Crea fichas, informes, certificados o propuestas con diseño profesional.</p></article>
+          <article class="card"><div class="mini-title">Datos</div><h3>Importador CSV/Excel</h3><p>Lee archivos existentes y los convierte en datos utilizables dentro del sistema.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container split">
+        <div class="panel-dark">
+          <h2>Señales de que tu empresa necesita una herramienta a medida.</h2>
+          <p>Cuando una tarea depende demasiado de copiar, pegar, revisar fórmulas o recordar pasos manuales, hay una oportunidad de automatización.</p>
+          <div class="demo-grid">
+            <div class="demo-box"><b>Menos carga manual</b><span>Una sola carga alimenta varios resultados.</span></div>
+            <div class="demo-box"><b>Menos errores</b><span>El sistema valida campos, totales y formatos.</span></div>
+            <div class="demo-box"><b>Más velocidad</b><span>Lo repetitivo se resuelve en minutos.</span></div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check"><div><b>Usan muchas planillas parecidas.</b><br><span>La empresa repite el mismo armado semana tras semana.</span></div></div>
+          <div class="check"><div><b>El Excel final tiene que mantener un formato fijo.</b><br><span>No conviene cambiar el resultado, solo automatizar su generación.</span></div></div>
+          <div class="check"><div><b>Hay fórmulas que se rompen o datos que se cargan dos veces.</b><br><span>El sistema puede centralizar la carga y proteger los cálculos.</span></div></div>
+          <div class="check"><div><b>Dependen de una persona que sabe “cómo se arma”.</b><br><span>La herramienta convierte ese conocimiento en un proceso guiado.</span></div></div>
+          <div class="check"><div><b>Necesitan reportes para clientes, organismos o gerencia.</b><br><span>El programa puede exportar Excel, PDF o ambos con diseño consistente.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Formas de contratación.</h2>
+          <p>Paquetes orientativos para presentar comercialmente. Se ajustan según complejidad, cantidad de pantallas y exportaciones.</p>
+        </div>
+        <div class="prices">
+          <article class="price">
+            <h3>Automatización inicial</h3>
+            <p>Para una planilla o proceso puntual que se repite siempre igual.</p>
+            <ul>
+              <li>Formulario de carga simple.</li>
+              <li>Cálculos automáticos.</li>
+              <li>Exportación a Excel o PDF.</li>
+              <li>Ajuste al formato existente.</li>
+            </ul>
+          </article>
+          <article class="price featured">
+            <span class="label-top">Más pedido</span>
+            <h3>Sistema interno a medida</h3>
+            <p>Para empresas que necesitan varias secciones conectadas.</p>
+            <ul>
+              <li>Ingreso de datos personalizado.</li>
+              <li>Tablas, filtros y reportes.</li>
+              <li>Exportaciones múltiples.</li>
+              <li>Panel de administración.</li>
+              <li>Manual breve de uso.</li>
+            </ul>
+          </article>
+          <article class="price">
+            <h3>Mantenimiento mensual</h3>
+            <p>Para empresas que actualizan precios, formatos o reglas internas.</p>
+            <ul>
+              <li>Cambios de datos y precios.</li>
+              <li>Nuevas planillas o reportes.</li>
+              <li>Corrección de errores.</li>
+              <li>Mejoras por etapas.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="note">Nota comercial: los precios se presupuestan después de ver el Excel, el PDF o el proceso real. La promesa no es vender un sistema gigante, sino resolver un problema concreto con una herramienta clara.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Preguntas frecuentes.</h2>
+          <p>Respuestas pensadas para bajar dudas de clientes que nunca contrataron un sistema a medida.</p>
+        </div>
+        <div class="faq">
+          <article class="faq-item"><h3>¿Tengo que dejar de usar Excel?</h3><p>No. Muchas soluciones terminan exportando un Excel igual o parecido al que ya usás. La diferencia es que se genera automáticamente.</p></article>
+          <article class="faq-item"><h3>¿Sirve si mi proceso es muy específico?</h3><p>Sí. Justamente está pensado para procesos específicos que no encajan bien en un software estándar.</p></article>
+          <article class="faq-item"><h3>¿Se puede empezar con algo chico?</h3><p>Sí. Lo recomendable es automatizar primero una tarea repetitiva, probarla y después agregar más módulos.</p></article>
+          <article class="faq-item"><h3>¿Puede copiar el formato de mi planilla actual?</h3><p>Sí. La idea es respetar lo más posible el formato que la empresa ya usa para que el cambio sea mínimo.</p></article>
+          <article class="faq-item"><h3>¿Necesito instalar algo?</h3><p>Depende del proyecto. Puede ser una herramienta web local, una página interna o un archivo HTML/JS preparado para la empresa.</p></article>
+          <article class="faq-item"><h3>¿Se pueden cargar precios o datos desde un panel?</h3><p>Sí. Se puede agregar un panel administrador para actualizar listas, materiales, clientes, productos o reglas de cálculo.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact" id="contacto">
+    <div class="container contact-grid">
+      <div>
+        <h2>Contanos qué planilla o proceso querés automatizar.</h2>
+        <p>Mandanos el Excel, el PDF o una descripción del proceso. Analizamos qué datos se cargan, qué cálculos hace la empresa y qué salida final necesita.</p>
+        <div class="trust-row">
+          <span class="trust">Diagnóstico inicial</span>
+          <span class="trust">Prototipo rápido</span>
+          <span class="trust">Entrega por etapas</span>
+        </div>
+        <p class="smallprint">Reemplazar estos datos por el email, teléfono o WhatsApp definitivo antes de publicar.</p>
+      </div>
+      <form class="contact-box" action="mailto:contacto@tumarca.com" method="post" enctype="text/plain">
+        <label for="nombre">Nombre / empresa</label>
+        <input id="nombre" name="Nombre" placeholder="Ej: Constructora Norte" />
+        <label for="rubro">Tipo de empresa</label>
+        <select id="rubro" name="Rubro">
+          <option>Constructora</option>
+          <option>Empresa comercial</option>
+          <option>Licitaciones</option>
+          <option>Estudio profesional</option>
+          <option>Fábrica / taller</option>
+          <option>Inmobiliaria</option>
+          <option>Administración</option>
+          <option>Otro rubro</option>
+        </select>
+        <label for="mensaje">Qué querés automatizar</label>
+        <textarea id="mensaje" name="Mensaje" placeholder="Ej: cargamos una planilla de presupuestos a mano y necesitamos que se genere automático..."></textarea>
+        <button class="btn accent" type="submit">Enviar consulta</button>
+      </form>
+    </div>
+    <div class="container footer">
+      <span>Planilla a Sistema — Programas a medida para PyMEs</span>
+      <span>No reemplazamos tu forma de trabajar: la automatizamos.</span>
+    </div>
+  </section>
+
+  <a class="btn primary floating-cta" href="#contacto">Consultar proyecto</a>
+
+  <script>
+    const form = document.querySelector('.contact-box');
+    form.addEventListener('submit', function(){
+      const btn = form.querySelector('button');
+      btn.textContent = 'Abriendo correo...';
+      setTimeout(()=>btn.textContent='Enviar consulta', 1200);
+    });
+  </script>
+</body>
+</html>
